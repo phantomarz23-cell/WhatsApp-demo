@@ -67,7 +67,6 @@
     box-shadow: 0 0 30px rgba(0,0,0,0.65);
   }
 
-  /* Splash Screen */
   #splash {
     position: absolute;
     inset: 0;
@@ -105,7 +104,6 @@
     margin-top: 2px;
   }
 
-  /* Password Lock Screen */
   #lockScreen {
     position: absolute;
     inset: 0;
@@ -141,7 +139,6 @@
     cursor: pointer;
   }
 
-  /* Screens */
   .screen {
     flex: 1;
     min-height: 0;
@@ -429,7 +426,6 @@
   }
   .nav-item.active { font-weight: 700; }
 
-  /* Conversation Screen */
   .chat-header {
     flex-shrink: 0;
     display: flex;
@@ -492,7 +488,6 @@
   }
   body.light-theme .bubble-meta { color: #667781; }
 
-  /* Always-Visible Bottom Message Input Bar */
   .input-bar {
     flex-shrink: 0;
     display: flex;
@@ -537,7 +532,6 @@
     justify-content: center;
   }
 
-  /* Settings */
   .settings-profile {
     display: flex;
     flex-direction: column;
@@ -558,7 +552,6 @@
   .settings-list .row-title { font-size: 15px; font-weight: 500; }
   .settings-list .row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  /* Modals */
   .modal-bg {
     position: absolute;
     inset: 0;
@@ -608,13 +601,11 @@
 <body>
 
 <div class="phone">
-  <!-- Splash Screen -->
   <div id="splash">
     <div class="wa-logo">✆</div>
     <div class="from-meta">from <strong>∞ Meta</strong></div>
   </div>
 
-  <!-- Password Lock Screen -->
   <div id="lockScreen">
     <div style="font-size:40px;">🔒</div>
     <h2>WhatsApp Locked</h2>
@@ -624,7 +615,6 @@
     <small id="lockErr" style="color:#ff6b6b;"></small>
   </div>
 
-  <!-- HOME / CHATS SCREEN -->
   <div class="screen active" id="screenChats">
     <div class="top-bar">
       <h1>WhatsApp</h1>
@@ -663,7 +653,6 @@
     </div>
   </div>
 
-  <!-- UPDATES SCREEN -->
   <div class="screen" id="screenUpdates">
     <div class="top-bar">
       <h1>Updates</h1>
@@ -677,7 +666,6 @@
     </div>
   </div>
 
-  <!-- COMMUNITIES SCREEN -->
   <div class="screen" id="screenCommunities">
     <div class="top-bar">
       <h1>Communities</h1>
@@ -691,7 +679,6 @@
     </div>
   </div>
 
-  <!-- CALLS SCREEN -->
   <div class="screen" id="screenCalls">
     <div class="top-bar">
       <h1>Calls</h1>
@@ -703,7 +690,6 @@
     <div class="scroll-area" id="callHistoryList" style="padding:10px 16px;"></div>
   </div>
 
-  <!-- CONVERSATION SCREEN (Message + Photo + Video bar pinned at bottom) -->
   <div class="screen" id="screenConversation">
     <div class="chat-header">
       <button class="icon-btn" onclick="showScreen('screenChats')">←</button>
@@ -730,7 +716,6 @@
     </div>
   </div>
 
-  <!-- SETTINGS SCREEN -->
   <div class="screen" id="screenSettings">
     <div class="top-bar">
       <button class="icon-btn" onclick="showScreen('screenChats')">←</button>
@@ -764,6 +749,9 @@
           <div>
             <div class="row-title">Privacy</div>
             <div class="row-sub">Block contact & lock active chat</div>
+            <div>
+            <div class="row-title">Privacy</div>
+            <div class="row-sub">Block contact & lock active chat</div>
           </div>
         </div>
         <div class="row" onclick="openPasswordModal()">
@@ -791,7 +779,6 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAV -->
   <div class="bottom-nav" id="bottomNav">
     <button class="nav-item active" onclick="switchTab('screenChats', this)">
       <div class="nav-icon">💬</div><span>Chats</span>
@@ -807,7 +794,6 @@
     </button>
   </div>
 
-  <!-- CAMERA SNAP MODAL -->
   <div class="modal-bg" id="cameraSnapModal">
     <div class="modal-card" style="text-align:center;">
       <h3>Snap Photo</h3>
@@ -825,7 +811,6 @@
     </div>
   </div>
 
-  <!-- PERMISSION GUIDE MODAL -->
   <div class="modal-bg" id="permissionModal">
     <div class="modal-card">
       <h3>Permission Needed for Call</h3>
@@ -843,7 +828,6 @@
     </div>
   </div>
 
-  <!-- NEW CHAT MODAL -->
   <div class="modal-bg" id="newChatModal">
     <div class="modal-card">
       <h3>Start Chat (10-Digit Number)</h3>
@@ -855,7 +839,6 @@
     </div>
   </div>
 
-  <!-- PASSWORD MODAL -->
   <div class="modal-bg" id="passwordModal">
     <div class="modal-card">
       <h3>Website Password</h3>
@@ -867,7 +850,6 @@
     </div>
   </div>
 
-  <!-- APPEARANCE MODAL -->
   <div class="modal-bg" id="appearanceModal">
     <div class="modal-card">
       <h3>Appearance</h3>
@@ -883,7 +865,6 @@
     </div>
   </div>
 
-  <!-- LANGUAGE MODAL -->
   <div class="modal-bg" id="languageModal">
     <div class="modal-card">
       <h3>Select Language</h3>
@@ -904,7 +885,6 @@
     </div>
   </div>
 
-  <!-- CHAT OPTIONS MODAL -->
   <div class="modal-bg" id="chatOptionsModal">
     <div class="modal-card">
       <h3>Chat Privacy</h3>
@@ -916,7 +896,6 @@
     </div>
   </div>
 
-  <!-- CALL MODAL -->
   <div class="modal-bg" id="callModal">
     <div class="modal-card" style="text-align:center;">
       <h3 id="callTitle">Calling...</h3>
@@ -927,7 +906,6 @@
   </div>
 </div>
 
-<!-- Firebase Realtime Database SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -945,7 +923,7 @@ const firebaseConfig = {
 let db = null;
 const hasFirebaseConfig = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PASTE_");
 
-const KEY = "whatsapp_rebuilt_v5";
+const KEY = "whatsapp_fixed_v6";
 const LANGS = {
   en: { label: "English", live: "Live on website", search: "Ask Nova AI or Search", msg: "Message" },
   es: { label: "Español", live: "En vivo", search: "Pregunta a Nova AI o busca", msg: "Mensaje" },
@@ -958,7 +936,7 @@ const LANGS = {
   yo: { label: "Yorùbá", live: "Lórí ayélujára", search: "Béèrè lọ́wọ́ Nova AI", msg: "Ìránṣẹ́" }
 };
 
-let state = JSON.parse(localStorage.getItem(KEY)) || {
+const defaultState = {
   myName: "User",
   myNumber: String(Math.floor(1000000000 + Math.random() * 8999999999)),
   myAvatar: "",
@@ -979,11 +957,19 @@ let state = JSON.parse(localStorage.getItem(KEY)) || {
       locked: false,
       unread: 1,
       messages: [
-        { from: "them", type: "text", content: "Hi! I'm Nova AI. Tap 📎 to send photos/videos, 📷 to snap a live photo, or type a message below!", time: now() }
+        { from: "them", type: "text", content: "Hi! I'm Nova AI. Type a message below, tap 📎 for photos/videos, or tap 📷 to snap a live photo.", time: now() }
       ]
     }
   ]
 };
+
+let state;
+try {
+  state = JSON.parse(localStorage.getItem(KEY)) || structuredClone(defaultState);
+} catch {
+  state = structuredClone(defaultState);
+}
+if (!Array.isArray(state.chats) || !state.chats.length) state.chats = structuredClone(defaultState.chats);
 
 let currentFilter = "all";
 let callStream = null;
@@ -992,15 +978,31 @@ let snapFacingMode = "environment";
 let snappedPhotoDataUrl = "";
 let pendingCallMode = "voice";
 let roomListenerRef = null;
+let activeRoomId = "";
 const onlineNumbers = new Set();
 
 function now() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+function roomIdFor(a, b) { return [String(a), String(b)].sort().join("_"); }
+
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch { alert("Storage full — remove old large videos or connect Firebase."); }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    // Strip large base64 media from persisted cache so text/settings still save
+    const slim = {
+      ...state,
+      chats: state.chats.map(c => ({
+        ...c,
+        messages: c.messages.filter(m => m.type === "text" || (typeof m.content === "string" && m.content.length < 250000))
+      }))
+    };
+    try { localStorage.setItem(KEY, JSON.stringify(slim)); } catch {}
+  }
 }
-function activeChat() { return state.chats.find(c => c.id === state.activeChatId) || state.chats[0]; }
-function roomIdFor(a, b) { return [a, b].sort().join("_"); }
+
+function activeChat() {
+  return state.chats.find(c => c.id === state.activeChatId) || state.chats[0];
+}
 
 function initBackend() {
   if (!hasFirebaseConfig || typeof firebase === "undefined") {
@@ -1008,8 +1010,8 @@ function initBackend() {
     return;
   }
   try {
-    firebase.initializeApp(firebaseConfig);
-    db = firebase.database();
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+    db = app.database();
     document.getElementById("backendBadge").textContent = "(cloud live)";
 
     const presenceRef = db.ref("presence/" + state.myNumber);
@@ -1032,33 +1034,37 @@ function initBackend() {
 
     syncProfileToCloud();
   } catch {
+    db = null;
     document.getElementById("backendBadge").textContent = "(local)";
   }
 }
 
 function syncProfileToCloud() {
   if (!db) return;
-  db.ref("users/" + state.myNumber).update({ name: state.myName, number: state.myNumber, updatedAt: Date.now() });
+  db.ref("users/" + state.myNumber).update({ name: state.myName, number: state.myNumber, updatedAt: Date.now() }).catch(() => {});
 }
 
 function subscribeToRoom(otherNumber) {
   if (!db || otherNumber === "0000000000") return;
-  if (roomListenerRef) roomListenerRef.off();
   const rId = roomIdFor(state.myNumber, otherNumber);
+  if (roomListenerRef && activeRoomId === rId) return;
+  if (roomListenerRef) roomListenerRef.off();
+  activeRoomId = rId;
   roomListenerRef = db.ref("rooms/" + rId + "/messages");
   roomListenerRef.on("value", snap => {
     const data = snap.val() || {};
     const c = state.chats.find(x => x.number === otherNumber);
     if (!c) return;
-    c.messages = Object.keys(data).sort().map(k => {
-      const m = data[k];
-      return {
+    const cloudMsgs = Object.entries(data)
+      .sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0))
+      .map(([id, m]) => ({
+        id,
         from: m.sender === state.myNumber ? "me" : "them",
         type: m.type || "text",
         content: m.content,
         time: m.time || now()
-      };
-    });
+      }));
+    c.messages = cloudMsgs;
     save();
     renderChats();
     if (activeChat().number === otherNumber) renderConversation();
@@ -1066,14 +1072,16 @@ function subscribeToRoom(otherNumber) {
 }
 
 function pushMessageToCloud(otherNumber, type, content) {
-  if (!db || otherNumber === "0000000000") return;
+  if (!db || otherNumber === "0000000000") return Promise.resolve();
   const rId = roomIdFor(state.myNumber, otherNumber);
-  db.ref("rooms/" + rId + "/messages").push({
+  return db.ref("rooms/" + rId + "/messages").push({
     sender: state.myNumber,
     type,
     content,
     time: now(),
     ts: Date.now()
+  }).catch(err => {
+    console.warn("Firebase send failed, kept locally:", err.message);
   });
 }
 
@@ -1152,7 +1160,7 @@ function renderChats() {
     row.onclick = () => openChat(c.id);
     const av = c.id === "nova-ai"
       ? `<div class="avatar nova"><span>N</span></div>`
-      : `<div class="avatar">${c.name[0].toUpperCase()}</div>`;
+      : `<div class="avatar">${(c.name || "?")[0].toUpperCase()}</div>`;
     const badge = c.blocked
       ? `<span class="unread-badge" style="background:#E53935;color:#fff;">Blocked</span>`
       : c.locked
@@ -1190,6 +1198,7 @@ function openChat(id) {
   renderConversation();
   subscribeToRoom(c.number);
   showScreen("screenConversation");
+  setTimeout(() => document.getElementById("msgInput").focus(), 50);
 }
 
 function renderConversationStatus() {
@@ -1202,7 +1211,7 @@ function renderConversationStatus() {
 function renderConversation() {
   const c = activeChat();
   document.getElementById("convName").textContent = c.name;
-  document.getElementById("convAvatar").textContent = c.name[0].toUpperCase();
+  document.getElementById("convAvatar").textContent = (c.name || "?")[0].toUpperCase();
   renderConversationStatus();
 
   const box = document.getElementById("messagesBox");
@@ -1210,12 +1219,22 @@ function renderConversation() {
   c.messages.forEach(m => {
     const b = document.createElement("div");
     b.className = "bubble " + (m.from === "me" ? "me" : "them");
-    if (m.type === "image") b.innerHTML = `<img src="${m.content}" alt="" />`;
-    else if (m.type === "video") b.innerHTML = `<video src="${m.content}" controls></video>`;
-    else b.textContent = m.content;
+    if (m.type === "image") {
+      const img = document.createElement("img");
+      img.src = m.content;
+      img.alt = "";
+      b.appendChild(img);
+    } else if (m.type === "video") {
+      const vid = document.createElement("video");
+      vid.src = m.content;
+      vid.controls = true;
+      b.appendChild(vid);
+    } else {
+      b.appendChild(document.createTextNode(m.content));
+    }
     const meta = document.createElement("div");
     meta.className = "bubble-meta";
-    meta.textContent = m.time + (m.from === "me" ? " ✓✓" : "");
+    meta.textContent = (m.time || now()) + (m.from === "me" ? " ✓✓" : "");
     b.appendChild(meta);
     box.appendChild(b);
   });
@@ -1240,26 +1259,32 @@ function askNovaFromSearch() {
   sendMessage();
 }
 
+function appendMessage(chat, type, content) {
+  chat.messages.push({ from: "me", type, content, time: now() });
+  save();
+  renderConversation();
+  renderChats();
+  if (db && chat.id !== "nova-ai") {
+    pushMessageToCloud(chat.number, type, content);
+  }
+}
+
 function sendMessage() {
   const inp = document.getElementById("msgInput");
   const txt = inp.value.trim();
   const c = activeChat();
   if (!txt) return;
   if (c.blocked) return alert("Unblock this contact first.");
-
-  if (db && c.id !== "nova-ai") {
-    pushMessageToCloud(c.number, "text", txt);
-  } else {
-    c.messages.push({ from: "me", type: "text", content: txt, time: now() });
-    save(); renderConversation(); renderChats();
-  }
   inp.value = "";
+  appendMessage(c, "text", txt);
 
   if (c.id === "nova-ai") {
     setTimeout(() => {
       c.messages.push({ from: "them", type: "text", content: novaReply(txt), time: now() });
-      save(); renderConversation(); renderChats();
-    }, 350);
+      save();
+      if (activeChat().id === "nova-ai") renderConversation();
+      renderChats();
+    }, 300);
   }
 }
 
@@ -1271,12 +1296,7 @@ function sendMedia(e) {
   const r = new FileReader();
   r.onload = () => {
     const type = f.type.startsWith("video/") ? "video" : "image";
-    if (db && c.id !== "nova-ai") {
-      pushMessageToCloud(c.number, type, r.result);
-    } else {
-      c.messages.push({ from: "me", type, content: r.result, time: now() });
-      save(); renderConversation(); renderChats();
-    }
+    appendMessage(c, type, r.result);
   };
   r.readAsDataURL(f);
   e.target.value = "";
@@ -1315,7 +1335,7 @@ function captureSnapPhoto() {
   canvas.width = video.videoWidth;
   canvas.height = video.videoHeight;
   canvas.getContext("2d").drawImage(video, 0, 0);
-  snappedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+  snappedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.75);
 
   const img = document.getElementById("snapPreview");
   img.src = snappedPhotoDataUrl;
@@ -1337,12 +1357,7 @@ function retakeSnapPhoto() {
 function sendSnappedPhoto() {
   if (!snappedPhotoDataUrl) return;
   const c = activeChat();
-  if (db && c.id !== "nova-ai") {
-    pushMessageToCloud(c.number, "image", snappedPhotoDataUrl);
-  } else {
-    c.messages.push({ from: "me", type: "image", content: snappedPhotoDataUrl, time: now() });
-    save();
-  }
+  appendMessage(c, "image", snappedPhotoDataUrl);
   closeCameraSnapModal();
   openChat(c.id);
 }
@@ -1403,6 +1418,7 @@ function addChatByNumber() {
   if (!c) {
     c = { id: "c-" + num, name: "User " + num.slice(-4), number: num, online: onlineNumbers.has(num), blocked: false, locked: false, unread: 0, messages: [] };
     state.chats.unshift(c);
+    save();
   }
   document.getElementById("newNumberInput").value = "";
   closeModal("newChatModal");
@@ -1473,3 +1489,4 @@ setTimeout(() => {
 </script>
 </body>
 </html>
+         
