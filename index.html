@@ -617,7 +617,7 @@
     </div>
 
     <div class="live-strip">
-      <span><span class="live-dot"></span><span id="liveLabel">Live on website</span>: <strong id="liveCount">142</strong></span>
+      <span><span class="live-dot"></span><span id="liveLabel">Live on website</span>: <strong id="liveCount">1</strong> <small id="backendBadge" style="opacity:0.75;">(local)</small></span>
       <span id="myNumberTag"></span>
     </div>
 
@@ -744,4 +744,729 @@
           </div>
         </div>
         <div class="row" onclick="openLanguageModal()">
-          <div class="row-icon">
+          <div class="row-icon">🌐</div>
+          <div>
+            <div class="row-title">App Language</div>
+            <div class="row-sub" id="currentLangLabel">English</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" onclick="switchTab('screenChats', this)">
+      <div class="nav-icon">💬</div><span>Chats</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('screenUpdates', this)">
+      <div class="nav-icon">◯</div><span>Updates</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('screenCommunities', this)">
+      <div class="nav-icon">👥</div><span>Communities</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('screenCalls', this)">
+      <div class="nav-icon">📞</div><span>Calls</span>
+    </button>
+  </div>
+
+  <!-- CAMERA SNAP & SEND MODAL -->
+  <div class="modal-bg" id="cameraSnapModal">
+    <div class="modal-card" style="text-align:center;">
+      <h3>Snap Photo</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Sending to: <strong id="snapTargetName">Nova AI</strong></p>
+      <video id="snapVideo" autoplay playsinline style="width:100%;max-height:220px;background:#000;border-radius:10px;"></video>
+      <canvas id="snapCanvas" style="display:none;"></canvas>
+      <img id="snapPreview" alt="" style="display:none;width:100%;max-height:220px;border-radius:10px;object-fit:cover;" />
+      <div class="btn-row" style="justify-content:center;margin-top:10px;">
+        <button class="btn btn-dark" onclick="flipSnapCamera()">Flip</button>
+        <button class="btn btn-green" id="snapCaptureBtn" onclick="captureSnapPhoto()">Snap</button>
+        <button class="btn btn-dark" id="retakeSnapBtn" style="display:none;" onclick="retakeSnapPhoto()">Retake</button>
+        <button class="btn btn-green" id="sendSnapBtn" style="display:none;" onclick="sendSnappedPhoto()">Send to Friend</button>
+        <button class="btn btn-red" onclick="closeCameraSnapModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE SETTINGS PERMISSION GUIDE MODAL -->
+  <div class="modal-bg" id="permissionModal">
+    <div class="modal-card">
+      <h3>Permission Needed for Call</h3>
+      <p id="permReason" style="font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:10px;"></p>
+      <div style="background:var(--panel);padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5;margin-bottom:12px;">
+        <strong>How to enable in Phone Settings:</strong><br/>
+        • <strong>Android:</strong> Settings → Apps → Chrome/Browser → Permissions → allow Camera & Microphone.<br/>
+        • <strong>iPhone/iPad:</strong> Settings → Safari/Browser → allow Camera & Microphone.
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-dark" onclick="closeModal('permissionModal')">Cancel</button>
+        <button class="btn btn-dark" onclick="tryOpenPhoneSettings()">Phone Settings</button>
+        <button class="btn btn-green" onclick="retryCallAfterPermission()">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTHER MODALS -->
+  <div class="modal-bg" id="newChatModal">
+    <div class="modal-card">
+      <h3>Start Chat (10-Digit Number)</h3>
+      <input type="text" id="newNumberInput" maxlength="10" placeholder="Enter 10-digit number" />
+      <div class="btn-row">
+        <button class="btn btn-dark" onclick="closeModal('newChatModal')">Cancel</button>
+        <button class="btn btn-green" onclick="addChatByNumber()">Start Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="passwordModal">
+    <div class="modal-card">
+      <h3>Website Password</h3>
+      <input type="password" id="passInput" placeholder="New password (blank removes)" />
+      <div class="btn-row">
+        <button class="btn btn-dark" onclick="lockNow()">Lock Now</button>
+        <button class="btn btn-green" onclick="savePassword()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="appearanceModal">
+    <div class="modal-card">
+      <h3>Appearance</h3>
+      <label style="font-size:12px;color:var(--muted);">Chat Bubble Color</label>
+      <input type="color" id="bubbleColorInput" value="#005C4B" style="width:100%;height:38px;margin:6px 0 12px;border:none;background:none;" onchange="setBubbleColor(this.value)" />
+      <label style="font-size:12px;color:var(--muted);">Wallpaper Image</label>
+      <input type="file" accept="image/*" style="margin:6px 0 12px;width:100%;" onchange="setWallpaper(event)" />
+      <div class="btn-row">
+        <button class="btn btn-dark" onclick="toggleTheme()">Dark / Light</button>
+        <button class="btn btn-dark" onclick="resetWallpaper()">Reset BG</button>
+        <button class="btn btn-green" onclick="closeModal('appearanceModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="languageModal">
+    <div class="modal-card">
+      <h3>Select Language</h3>
+      <select id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="ar">العربية</option>
+        <option value="zh">中文</option>
+        <option value="hi">हिन्दी</option>
+        <option value="pt">Português</option>
+        <option value="yo">Yorùbá</option>
+      </select>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="closeModal('languageModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="chatOptionsModal">
+    <div class="modal-card">
+      <h3>Chat Privacy</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="btn btn-red" onclick="toggleBlock()">Block / Unblock</button>
+        <button class="btn btn-dark" onclick="toggleLock()">Lock / Unlock</button>
+        <button class="btn btn-green" onclick="closeModal('chatOptionsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="callModal">
+    <div class="modal-card" style="text-align:center;">
+      <h3 id="callTitle">Calling...</h3>
+      <p id="callSub" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></p>
+      <video id="callVideo" autoplay muted playsinline style="width:100%;max-height:220px;background:#000;border-radius:10px;margin-bottom:10px;"></video>
+      <button class="btn btn-red" onclick="endCall()">End Call</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase Realtime Database SDK (Compat for single-file HTML) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+/* =========================================================
+   BACKEND CONFIG: Replace with your Firebase Web App config
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://PASTE_YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "PASTE_YOUR_PROJECT",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+let db = null;
+const hasFirebaseConfig = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PASTE_");
+
+const KEY = "whatsapp_video_clone_v4";
+const LANGS = {
+  en: { label: "English", live: "Live on website", search: "Ask Nova AI or Search", msg: "Message" },
+  es: { label: "Español", live: "En vivo", search: "Pregunta a Nova AI o busca", msg: "Mensaje" },
+  fr: { label: "Français", live: "En ligne", search: "Demander à Nova AI", msg: "Message" },
+  de: { label: "Deutsch", live: "Live auf der Seite", search: "Nova AI fragen oder suchen", msg: "Nachricht" },
+  ar: { label: "العربية", live: "متصل الآن", search: "اسأل Nova AI أو ابحث", msg: "رسالة" },
+  zh: { label: "中文", live: "当前在线", search: "问 Nova AI 或搜索", msg: "消息" },
+  hi: { label: "हिन्दी", live: "लाइव लोग", search: "Nova AI से पूछें या खोजें", msg: "संदेश" },
+  pt: { label: "Português", live: "Ao vivo", search: "Pergunte à Nova AI", msg: "Mensagem" },
+  yo: { label: "Yorùbá", live: "Lórí ayélujára", search: "Béèrè lọ́wọ́ Nova AI", msg: "Ìránṣẹ́" }
+};
+
+let state = JSON.parse(localStorage.getItem(KEY)) || {
+  myName: "User",
+  myNumber: String(Math.floor(1000000000 + Math.random() * 8999999999)),
+  myAvatar: "",
+  password: "",
+  bubbleColor: "#005C4B",
+  wallpaper: "",
+  lightTheme: false,
+  lang: "en",
+  activeChatId: "nova-ai",
+  calls: [],
+  chats: [
+    {
+      id: "nova-ai",
+      name: "Nova AI",
+      number: "0000000000",
+      online: true,
+      blocked: false,
+      locked: false,
+      unread: 1,
+      messages: [
+        { from: "them", type: "text", content: "Hi! I'm Nova AI. Add your Firebase config to sync 10-digit chats & live users across the world!", time: now() }
+      ]
+    }
+  ]
+};
+
+let currentFilter = "all";
+let callStream = null;
+let snapStream = null;
+let snapFacingMode = "environment";
+let snappedPhotoDataUrl = "";
+let pendingCallMode = "voice";
+let roomListenerRef = null;
+const onlineNumbers = new Set();
+
+function now() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function activeChat() { return state.chats.find(c => c.id === state.activeChatId) || state.chats[0]; }
+function roomIdFor(numA, numB) { return [numA, numB].sort().join("_"); }
+
+/* Initialize Firebase Backend */
+function initBackend() {
+  if (!hasFirebaseConfig || typeof firebase === "undefined") {
+    document.getElementById("backendBadge").textContent = "(local mode)";
+    return;
+  }
+  try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    document.getElementById("backendBadge").textContent = "(cloud live)";
+
+    // Track live online presence
+    const presenceRef = db.ref("presence/" + state.myNumber);
+    const connectedRef = db.ref(".info/connected");
+    connectedRef.on("value", snap => {
+      if (snap.val() === true) {
+        presenceRef.onDisconnect().remove();
+        presenceRef.set({ name: state.myName, number: state.myNumber, lastSeen: Date.now() });
+      }
+    });
+
+    // Listen for live user count & online statuses
+    db.ref("presence").on("value", snap => {
+      const val = snap.val() || {};
+      onlineNumbers.clear();
+      Object.keys(val).forEach(k => onlineNumbers.add(k));
+      document.getElementById("liveCount").textContent = onlineNumbers.size || 1;
+      state.chats.forEach(c => {
+        if (c.id !== "nova-ai") c.online = onlineNumbers.has(c.number);
+      });
+      renderChats();
+      if (document.getElementById("screenConversation").classList.contains("active")) {
+        renderConversationStatus();
+      }
+    });
+
+    syncProfileToCloud();
+  } catch (e) {
+    document.getElementById("backendBadge").textContent = "(local error)";
+  }
+}
+
+function syncProfileToCloud() {
+  if (!db) return;
+  db.ref("users/" + state.myNumber).update({
+    name: state.myName,
+    number: state.myNumber,
+    updatedAt: Date.now()
+  });
+}
+
+function subscribeToRoom(otherNumber) {
+  if (!db || otherNumber === "0000000000") return;
+  if (roomListenerRef) roomListenerRef.off();
+  const rId = roomIdFor(state.myNumber, otherNumber);
+  roomListenerRef = db.ref("rooms/" + rId + "/messages");
+  roomListenerRef.on("value", snap => {
+    const data = snap.val() || {};
+    const c = state.chats.find(x => x.number === otherNumber);
+    if (!c) return;
+    c.messages = Object.keys(data)
+      .sort()
+      .map(k => {
+        const m = data[k];
+        return {
+          from: m.sender === state.myNumber ? "me" : "them",
+          type: m.type || "text",
+          content: m.content,
+          time: m.time || now()
+        };
+      });
+    save();
+    renderChats();
+    if (activeChat().number === otherNumber) renderConversation();
+  });
+}
+
+function pushMessageToCloud(otherNumber, type, content) {
+  if (!db || otherNumber === "0000000000") return;
+  const rId = roomIdFor(state.myNumber, otherNumber);
+  db.ref("rooms/" + rId + "/messages").push({
+    sender: state.myNumber,
+    type,
+    content,
+    time: now(),
+    ts: Date.now()
+  });
+}
+
+function applySettings() {
+  document.body.classList.toggle("light-theme", !!state.lightTheme);
+  document.documentElement.style.setProperty("--sent", state.bubbleColor || (state.lightTheme ? "#D9FDD3" : "#005C4B"));
+  document.documentElement.style.setProperty("--chat-bg-img", state.wallpaper ? `url("${state.wallpaper}")` : "none");
+  document.getElementById("bubbleColorInput").value = state.bubbleColor || "#005C4B";
+
+  const themeIcon = state.lightTheme ? "☀️" : "🌙";
+  document.querySelectorAll("#themeToggleBtn, .top-actions .icon-btn[onclick='toggleTheme()']").forEach(b => b.textContent = themeIcon);
+  document.getElementById("themeSubLabel").textContent = (state.lightTheme ? "Light" : "Dark") + " theme, bubble color & wallpaper image";
+
+  const l = LANGS[state.lang] || LANGS.en;
+  document.getElementById("liveLabel").textContent = l.live;
+  document.getElementById("searchInput").placeholder = l.search;
+  document.getElementById("msgInput").placeholder = l.msg;
+  document.getElementById("currentLangLabel").textContent = l.label;
+  document.getElementById("langSelect").value = state.lang;
+
+  document.getElementById("myNumberTag").textContent = state.myNumber;
+  document.getElementById("setNameDisplay").textContent = state.myName;
+  document.getElementById("setNumberDisplay").textContent = state.myNumber;
+
+  const img = document.getElementById("setAvatarImg");
+  const fb = document.getElementById("setAvatarFallback");
+  if (state.myAvatar) {
+    img.src = state.myAvatar; img.style.display = "inline-flex"; fb.style.display = "none";
+  } else {
+    img.style.display = "none"; fb.style.display = "inline-flex"; fb.textContent = (state.myName || "U")[0].toUpperCase();
+  }
+}
+
+function toggleTheme() {
+  state.lightTheme = !state.lightTheme;
+  state.bubbleColor = state.lightTheme ? "#D9FDD3" : "#005C4B";
+  save();
+  applySettings();
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  const hideNav = (id === "screenConversation" || id === "screenSettings");
+  document.getElementById("bottomNav").style.display = hideNav ? "none" : "flex";
+  if (id === "screenCalls") renderCalls();
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  showScreen(id);
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderChats();
+}
+
+function renderChats() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const list = document.getElementById("chatList");
+  list.innerHTML = "";
+  state.chats.filter(c => {
+    if (currentFilter === "unread" && !c.unread) return false;
+    if (currentFilter === "locked" && !c.locked) return false;
+    if (currentFilter === "blocked" && !c.blocked) return false;
+    if (q && !c.name.toLowerCase().includes(q) && !c.number.includes(q)) return false;
+    return true;
+  }).forEach(c => {
+    const last = c.messages[c.messages.length - 1];
+    const prev = last ? (last.type === "text" ? last.content : `[${last.type}]`) : c.number;
+    const row = document.createElement("div");
+    row.className = "chat-row";
+    row.onclick = () => openChat(c.id);
+    const av = c.id === "nova-ai"
+      ? `<div class="avatar nova"><span>N</span></div>`
+      : `<div class="avatar">${c.name[0].toUpperCase()}</div>`;
+    const badge = c.blocked
+      ? `<span class="unread-badge" style="background:#E53935;color:#fff;">Blocked</span>`
+      : c.locked
+        ? `<span class="unread-badge" style="background:#FFA000;color:#000;">🔒</span>`
+        : c.unread
+          ? `<span class="unread-badge">${c.unread}</span>`
+          : "";
+    row.innerHTML = `
+      ${av}
+      <div class="chat-info">
+        <div class="chat-top">
+          <span class="chat-name">${c.name}</span>
+          <span class="chat-time ${c.unread ? "unread" : ""}">${last ? last.time : ""}</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-preview">${prev}</span>
+          ${badge}
+        </div>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+function openChat(id) {
+  const c = state.chats.find(x => x.id === id);
+  if (!c) return;
+  if (c.locked && state.password) {
+    const p = prompt("Locked chat. Enter password:");
+    if (p !== state.password) return alert("Wrong password.");
+  }
+  state.activeChatId = id;
+  c.unread = 0;
+  save();
+  renderChats();
+  renderConversation();
+  subscribeToRoom(c.number);
+  showScreen("screenConversation");
+}
+
+function renderConversationStatus() {
+  const c = activeChat();
+  const st = document.getElementById("convStatus");
+  st.textContent = c.blocked ? "blocked" : (c.online ? "online" : "offline");
+  st.style.color = c.blocked ? "#ff6b6b" : "var(--green)";
+}
+
+function renderConversation() {
+  const c = activeChat();
+  document.getElementById("convName").textContent = c.name;
+  document.getElementById("convAvatar").textContent = c.name[0].toUpperCase();
+  renderConversationStatus();
+
+  const box = document.getElementById("messagesBox");
+  box.innerHTML = "";
+  c.messages.forEach(m => {
+    const b = document.createElement("div");
+    b.className = "bubble " + (m.from === "me" ? "me" : "them");
+    if (m.type === "image") b.innerHTML = `<img src="${m.content}" alt="" />`;
+    else if (m.type === "video") b.innerHTML = `<video src="${m.content}" controls></video>`;
+    else b.textContent = m.content;
+    const meta = document.createElement("div");
+    meta.className = "bubble-meta";
+    meta.textContent = m.time + (m.from === "me" ? " ✓✓" : "");
+    b.appendChild(meta);
+    box.appendChild(b);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function novaReply(text) {
+  const q = text.toLowerCase();
+  if (q.includes("camera") || q.includes("snap") || q.includes("photo")) return "Tap the 📷 camera icon to take a live photo and send it to your friend.";
+  if (q.includes("theme") || q.includes("dark") || q.includes("light")) return "Tap 🌙/☀️ in the top bar or go to Settings → Appearance to switch between Dark and Light theme.";
+  if (q.includes("call") || q.includes("permission")) return "Tap 📹 or 📞 inside a chat. If permissions are blocked, a guide helps you enable Camera/Mic in your phone settings.";
+  if (q.includes("backend") || q.includes("firebase") || q.includes("live")) return "Paste your Firebase Realtime Database config into the script to enable global 10-digit messaging and real live user counts.";
+  return "I'm Nova AI! Ask me about 10-digit chat, snapping photos, Dark/Light theme, calls, locks, languages, or the Firebase backend.";
+}
+
+function askNovaFromSearch() {
+  const v = document.getElementById("searchInput").value.trim();
+  if (!v) return;
+  document.getElementById("searchInput").value = "";
+  openChat("nova-ai");
+  document.getElementById("msgInput").value = v;
+  sendMessage();
+}
+
+function sendMessage() {
+  const inp = document.getElementById("msgInput");
+  const txt = inp.value.trim();
+  const c = activeChat();
+  if (!txt) return;
+  if (c.blocked) return alert("Unblock this contact first.");
+
+  if (db && c.id !== "nova-ai") {
+    pushMessageToCloud(c.number, "text", txt);
+  } else {
+    c.messages.push({ from: "me", type: "text", content: txt, time: now() });
+    save(); renderConversation(); renderChats();
+  }
+  inp.value = "";
+
+  if (c.id === "nova-ai") {
+    setTimeout(() => {
+      c.messages.push({ from: "them", type: "text", content: novaReply(txt), time: now() });
+      save(); renderConversation(); renderChats();
+    }, 350);
+  }
+}
+
+function sendMedia(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const c = activeChat();
+  if (c.blocked) return alert("Unblock this contact first.");
+  const r = new FileReader();
+  r.onload = () => {
+    const type = f.type.startsWith("video/") ? "video" : "image";
+    if (db && c.id !== "nova-ai") {
+      pushMessageToCloud(c.number, type, r.result);
+    } else {
+      c.messages.push({ from: "me", type, content: r.result, time: now() });
+      save(); renderConversation(); renderChats();
+    }
+  };
+  r.readAsDataURL(f);
+  e.target.value = "";
+}
+
+/* Camera Snap & Send */
+async function openCameraSnapModal() {
+  const c = activeChat();
+  if (c.blocked) return alert("Unblock this contact first.");
+  document.getElementById("snapTargetName").textContent = c.name;
+  retakeSnapPhoto();
+  document.getElementById("cameraSnapModal").style.display = "flex";
+  await startSnapCamera();
+}
+
+async function startSnapCamera() {
+  stopSnapCamera();
+  try {
+    snapStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: snapFacingMode }, audio: false });
+    document.getElementById("snapVideo").srcObject = snapStream;
+  } catch (err) {
+    closeCameraSnapModal();
+    openPermissionModal("Camera access is needed to snap a photo.", "video");
+  }
+}
+
+function stopSnapCamera() {
+  if (snapStream) { snapStream.getTracks().forEach(t => t.stop()); snapStream = null; }
+}
+
+function flipSnapCamera() {
+  snapFacingMode = snapFacingMode === "environment" ? "user" : "environment";
+  startSnapCamera();
+}
+
+function captureSnapPhoto() {
+  const video = document.getElementById("snapVideo");
+  if (!video.videoWidth) return;
+  const canvas = document.getElementById("snapCanvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video, 0, 0);
+  snappedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+
+  const img = document.getElementById("snapPreview");
+  img.src = snappedPhotoDataUrl;
+  img.style.display = "block";
+  video.style.display = "none";
+  document.getElementById("snapCaptureBtn").style.display = "none";
+  document.getElementById("retakeSnapBtn").style.display = "inline-block";
+  document.getElementById("sendSnapBtn").style.display = "inline-block";
+  stopSnapCamera();
+}
+
+function retakeSnapPhoto() {
+  snappedPhotoDataUrl = "";
+  document.getElementById("snapPreview").style.display = "none";
+  document.getElementById("snapVideo").style.display = "block";
+  document.getElementById("snapCaptureBtn").style.display = "inline-block";
+  document.getElementById("retakeSnapBtn").style.display = "none";
+  document.getElementById("sendSnapBtn").style.display = "none";
+}
+
+function sendSnappedPhoto() {
+  if (!snappedPhotoDataUrl) return;
+  const c = activeChat();
+  if (db && c.id !== "nova-ai") {
+    pushMessageToCloud(c.number, "image", snappedPhotoDataUrl);
+  } else {
+    c.messages.push({ from: "me", type: "image", content: snappedPhotoDataUrl, time: now() });
+    save();
+  }
+  closeCameraSnapModal();
+  openChat(c.id);
+}
+
+function closeCameraSnapModal() {
+  stopSnapCamera();
+  closeModal("cameraSnapModal");
+}
+
+/* Calls + Phone Settings Permission Flow */
+function openPermissionModal(reason, mode) {
+  pendingCallMode = mode;
+  document.getElementById("permReason").textContent = reason;
+  document.getElementById("permissionModal").style.display = "flex";
+}
+
+function tryOpenPhoneSettings() {
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  if (isAndroid) {
+    window.location.href = "intent:#Intent;action=android.settings.APPLICATION_DETAILS_SETTINGS;end";
+  } else {
+    alert("For security, browsers cannot open iOS/System Settings directly. Open your phone's Settings app → Browser → enable Camera & Microphone.");
+  }
+}
+
+function retryCallAfterPermission() {
+  closeModal("permissionModal");
+  startCall(pendingCallMode);
+}
+
+async function startCall(mode) {
+  pendingCallMode = mode;
+  const c = activeChat();
+  if (c.blocked) return alert("This contact is blocked.");
+  try {
+    callStream = await navigator.mediaDevices.getUserMedia({ video: mode === "video", audio: true });
+    state.calls.unshift({ name: c.name, mode, time: now() });
+    save();
+    document.getElementById("callTitle").textContent = (mode === "video" ? "Video" : "Voice") + " Calling " + c.name;
+    document.getElementById("callSub").textContent = c.number;
+    document.getElementById("callVideo").srcObject = callStream;
+    document.getElementById("callModal").style.display = "flex";
+  } catch (err) {
+    const msg = mode === "video"
+      ? "Camera and/or microphone permission was denied or blocked by your browser."
+      : "Microphone permission was denied or blocked by your browser.";
+    openPermissionModal(msg, mode);
+  }
+}
+
+function endCall() {
+  if (callStream) { callStream.getTracks().forEach(t => t.stop()); callStream = null; }
+  document.getElementById("callVideo").srcObject = null;
+  closeModal("callModal");
+}
+
+function renderCalls() {
+  const el = document.getElementById("callHistoryList");
+  el.innerHTML = state.calls.length
+    ? state.calls.map(c => `<div class="chat-row"><div class="avatar sm">${c.name[0]}</div><div class="chat-info"><div class="chat-name">${c.name}</div><div class="chat-preview">${c.mode} call • ${c.time}</div></div></div>`).join("")
+    : `<p style="color:var(--muted);font-size:14px;">No recent calls.</p>`;
+}
+
+function addChatByNumber() {
+  const num = document.getElementById("newNumberInput").value.replace(/\D/g, "");
+  if (num.length !== 10) return alert("Enter a valid 10-digit number.");
+  let c = state.chats.find(x => x.number === num);
+  if (!c) {
+    c = {
+      id: "c-" + num,
+      name: "User " + num.slice(-4),
+      number: num,
+      online: onlineNumbers.has(num),
+      blocked: false,
+      locked: false,
+      unread: 0,
+      messages: []
+    };
+    state.chats.unshift(c);
+  }
+  document.getElementById("newNumberInput").value = "";
+  closeModal("newChatModal");
+  openChat(c.id);
+}
+
+function openNewChatModal() { document.getElementById("newChatModal").style.display = "flex"; }
+function openPasswordModal() { document.getElementById("passwordModal").style.display = "flex"; }
+function openAppearanceModal() { document.getElementById("appearanceModal").style.display = "flex"; }
+function openLanguageModal() { document.getElementById("languageModal").style.display = "flex"; }
+function openChatOptionsModal() { document.getElementById("chatOptionsModal").style.display = "flex"; }
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+function editNamePrompt() {
+  const n = prompt("Enter your display name:", state.myName);
+  if (n && n.trim()) { state.myName = n.trim(); save(); applySettings(); syncProfileToCloud(); }
+}
+function changeAvatar(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { state.myAvatar = r.result; save(); applySettings(); };
+  r.readAsDataURL(f);
+}
+function toggleBlock() {
+  const c = activeChat(); if (c.id === "nova-ai") return alert("Nova AI cannot be blocked.");
+  c.blocked = !c.blocked; save(); renderChats(); renderConversation(); closeModal("chatOptionsModal");
+}
+function toggleLock() {
+  const c = activeChat(); c.locked = !c.locked; save(); renderChats(); closeModal("chatOptionsModal");
+  alert(c.locked ? "Chat locked" : "Chat unlocked");
+}
+function savePassword() {
+  state.password = document.getElementById("passInput").value; save(); closeModal("passwordModal");
+  alert(state.password ? "Password saved" : "Password removed");
+}
+function lockNow() {
+  if (!state.password) return alert("Set a password first.");
+  closeModal("passwordModal");
+  document.getElementById("lockScreen").style.display = "flex";
+}
+function unlockApp() {
+  if (document.getElementById("unlockInput").value === state.password) {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("unlockInput").value = "";
+    document.getElementById("lockErr").textContent = "";
+  } else { document.getElementById("lockErr").textContent = "Wrong password."; }
+}
+function setBubbleColor(val) { state.bubbleColor = val; save(); applySettings(); }
+function setWallpaper(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { state.wallpaper = r.result; save(); applySettings(); };
+  r.readAsDataURL(f);
+}
+function resetWallpaper() { state.wallpaper = ""; save(); applySettings(); }
+function changeLanguage(l) { state.lang = l; save(); applySettings(); }
+
+applySettings();
+renderChats();
+initBackend();
+
+setTimeout(() => {
+  const sp = document.getElementById("splash");
+  sp.style.opacity = "0";
+  setTimeout(() => sp.style.display = "none", 400);
+  if (state.password) document.getElementById("lockScreen").style.display = "flex";
+}, 900);
+</script>
+</body>
+</html>
