@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>WhatsApp</title>
 <style>
   :root {
@@ -40,27 +40,34 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  body {
+  html, body {
+    width: 100%;
+    height: 100%;
     background: #000;
     color: var(--text);
+    overflow: hidden;
+  }
+
+  body {
     display: flex;
     justify-content: center;
-    height: 100vh;
-    overflow: hidden;
+    align-items: center;
   }
 
   .phone {
     width: 100%;
     max-width: 440px;
     height: 100vh;
+    height: 100dvh;
     background: var(--bg);
     position: relative;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    box-shadow: 0 0 30px rgba(0,0,0,0.65);
   }
 
+  /* Splash Screen */
   #splash {
     position: absolute;
     inset: 0;
@@ -71,7 +78,7 @@
     align-items: center;
     justify-content: center;
     color: #fff;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.35s ease;
   }
   #splash .wa-logo {
     width: 78px;
@@ -98,6 +105,7 @@
     margin-top: 2px;
   }
 
+  /* Password Lock Screen */
   #lockScreen {
     position: absolute;
     inset: 0;
@@ -133,8 +141,10 @@
     cursor: pointer;
   }
 
+  /* Screens */
   .screen {
     flex: 1;
+    min-height: 0;
     display: none;
     flex-direction: column;
     overflow: hidden;
@@ -143,6 +153,7 @@
   .screen.active { display: flex; }
 
   .top-bar {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -171,10 +182,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
   .icon-btn:hover { background: rgba(255,255,255,0.08); }
 
-  .search-wrap { padding: 4px 14px 8px; }
+  .search-wrap { flex-shrink: 0; padding: 4px 14px 8px; }
   .search-bar {
     display: flex;
     align-items: center;
@@ -212,6 +224,7 @@
   }
 
   .filters {
+    flex-shrink: 0;
     display: flex;
     gap: 8px;
     padding: 4px 14px 10px;
@@ -237,6 +250,7 @@
   }
 
   .live-strip {
+    flex-shrink: 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -255,8 +269,10 @@
 
   .scroll-area {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding-bottom: 90px;
+    -webkit-overflow-scrolling: touch;
   }
   .chat-row {
     display: flex;
@@ -341,7 +357,7 @@
   .fab-stack {
     position: absolute;
     right: 16px;
-    bottom: 80px;
+    bottom: 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -377,12 +393,13 @@
   }
 
   .bottom-nav {
+    flex-shrink: 0;
     display: flex;
     justify-content: space-around;
     align-items: center;
     background: var(--bg);
     border-top: 1px solid var(--border);
-    padding: 8px 4px 10px;
+    padding: 8px 4px calc(10px + env(safe-area-inset-bottom));
     z-index: 30;
   }
   .nav-item {
@@ -412,7 +429,9 @@
   }
   .nav-item.active { font-weight: 700; }
 
+  /* Conversation Screen */
   .chat-header {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -426,6 +445,7 @@
 
   .messages-box {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding: 14px 12px;
     display: flex;
@@ -435,6 +455,7 @@
     background-image: var(--chat-bg-img);
     background-size: cover;
     background-position: center;
+    -webkit-overflow-scrolling: touch;
   }
   .bubble {
     max-width: 78%;
@@ -471,29 +492,35 @@
   }
   body.light-theme .bubble-meta { color: #667781; }
 
+  /* Always-Visible Bottom Message Input Bar */
   .input-bar {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px 10px;
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
   }
   .input-pill {
     flex: 1;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: var(--panel);
     border-radius: 26px;
-    padding: 6px 12px;
+    padding: 6px 10px;
+    min-width: 0;
   }
-  .input-pill input {
+  .input-pill input[type="text"] {
     flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     outline: none;
     color: var(--text);
     font-size: 15px;
-    padding: 6px 0;
+    padding: 6px 4px;
   }
   .send-circle {
     width: 44px;
@@ -505,8 +532,12 @@
     font-size: 18px;
     cursor: pointer;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
+  /* Settings */
   .settings-profile {
     display: flex;
     flex-direction: column;
@@ -527,6 +558,7 @@
   .settings-list .row-title { font-size: 15px; font-weight: 500; }
   .settings-list .row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
+  /* Modals */
   .modal-bg {
     position: absolute;
     inset: 0;
@@ -576,11 +608,13 @@
 <body>
 
 <div class="phone">
+  <!-- Splash Screen -->
   <div id="splash">
     <div class="wa-logo">✆</div>
     <div class="from-meta">from <strong>∞ Meta</strong></div>
   </div>
 
+  <!-- Password Lock Screen -->
   <div id="lockScreen">
     <div style="font-size:40px;">🔒</div>
     <h2>WhatsApp Locked</h2>
@@ -595,7 +629,7 @@
     <div class="top-bar">
       <h1>WhatsApp</h1>
       <div class="top-actions">
-        <button class="icon-btn" title="Dark / Light Theme" id="themeToggleBtn" onclick="toggleTheme()">🌙</button>
+        <button class="icon-btn" title="Dark / Light Theme" onclick="toggleTheme()">🌙</button>
         <button class="icon-btn" title="Snap Photo & Send" onclick="openCameraSnapModal()">📷</button>
         <button class="icon-btn" title="Settings" onclick="showScreen('screenSettings')">⋮</button>
       </div>
@@ -629,6 +663,7 @@
     </div>
   </div>
 
+  <!-- UPDATES SCREEN -->
   <div class="screen" id="screenUpdates">
     <div class="top-bar">
       <h1>Updates</h1>
@@ -642,6 +677,7 @@
     </div>
   </div>
 
+  <!-- COMMUNITIES SCREEN -->
   <div class="screen" id="screenCommunities">
     <div class="top-bar">
       <h1>Communities</h1>
@@ -655,6 +691,7 @@
     </div>
   </div>
 
+  <!-- CALLS SCREEN -->
   <div class="screen" id="screenCalls">
     <div class="top-bar">
       <h1>Calls</h1>
@@ -666,7 +703,7 @@
     <div class="scroll-area" id="callHistoryList" style="padding:10px 16px;"></div>
   </div>
 
-  <!-- CHAT CONVERSATION SCREEN -->
+  <!-- CONVERSATION SCREEN (Message + Photo + Video bar pinned at bottom) -->
   <div class="screen" id="screenConversation">
     <div class="chat-header">
       <button class="icon-btn" onclick="showScreen('screenChats')">←</button>
@@ -685,11 +722,11 @@
     <div class="input-bar">
       <div class="input-pill">
         <input type="file" id="mediaPicker" accept="image/*,video/*" style="display:none;" onchange="sendMedia(event)" />
-        <button class="icon-btn" style="font-size:18px;width:28px;height:28px;" onclick="document.getElementById('mediaPicker').click()">📎</button>
-        <button class="icon-btn" style="font-size:18px;width:28px;height:28px;" onclick="openCameraSnapModal()">📷</button>
+        <button class="icon-btn" title="Send Photo or Video" style="font-size:18px;width:30px;height:30px;" onclick="document.getElementById('mediaPicker').click()">📎</button>
+        <button class="icon-btn" title="Snap Photo" style="font-size:18px;width:30px;height:30px;" onclick="openCameraSnapModal()">📷</button>
         <input type="text" id="msgInput" placeholder="Message" onkeydown="if(event.key==='Enter') sendMessage()" />
       </div>
-      <button class="send-circle" onclick="sendMessage()">➤</button>
+      <button class="send-circle" title="Send Message" onclick="sendMessage()">➤</button>
     </div>
   </div>
 
@@ -754,6 +791,7 @@
     </div>
   </div>
 
+  <!-- BOTTOM NAV -->
   <div class="bottom-nav" id="bottomNav">
     <button class="nav-item active" onclick="switchTab('screenChats', this)">
       <div class="nav-icon">💬</div><span>Chats</span>
@@ -769,7 +807,7 @@
     </button>
   </div>
 
-  <!-- CAMERA SNAP & SEND MODAL -->
+  <!-- CAMERA SNAP MODAL -->
   <div class="modal-bg" id="cameraSnapModal">
     <div class="modal-card" style="text-align:center;">
       <h3>Snap Photo</h3>
@@ -787,7 +825,7 @@
     </div>
   </div>
 
-  <!-- PHONE SETTINGS PERMISSION GUIDE MODAL -->
+  <!-- PERMISSION GUIDE MODAL -->
   <div class="modal-bg" id="permissionModal">
     <div class="modal-card">
       <h3>Permission Needed for Call</h3>
@@ -805,7 +843,7 @@
     </div>
   </div>
 
-  <!-- OTHER MODALS -->
+  <!-- NEW CHAT MODAL -->
   <div class="modal-bg" id="newChatModal">
     <div class="modal-card">
       <h3>Start Chat (10-Digit Number)</h3>
@@ -817,6 +855,7 @@
     </div>
   </div>
 
+  <!-- PASSWORD MODAL -->
   <div class="modal-bg" id="passwordModal">
     <div class="modal-card">
       <h3>Website Password</h3>
@@ -828,6 +867,7 @@
     </div>
   </div>
 
+  <!-- APPEARANCE MODAL -->
   <div class="modal-bg" id="appearanceModal">
     <div class="modal-card">
       <h3>Appearance</h3>
@@ -843,6 +883,7 @@
     </div>
   </div>
 
+  <!-- LANGUAGE MODAL -->
   <div class="modal-bg" id="languageModal">
     <div class="modal-card">
       <h3>Select Language</h3>
@@ -863,6 +904,7 @@
     </div>
   </div>
 
+  <!-- CHAT OPTIONS MODAL -->
   <div class="modal-bg" id="chatOptionsModal">
     <div class="modal-card">
       <h3>Chat Privacy</h3>
@@ -874,6 +916,7 @@
     </div>
   </div>
 
+  <!-- CALL MODAL -->
   <div class="modal-bg" id="callModal">
     <div class="modal-card" style="text-align:center;">
       <h3 id="callTitle">Calling...</h3>
@@ -884,14 +927,11 @@
   </div>
 </div>
 
-<!-- Firebase Realtime Database SDK (Compat for single-file HTML) -->
+<!-- Firebase Realtime Database SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-/* =========================================================
-   BACKEND CONFIG: Replace with your Firebase Web App config
-   ========================================================= */
 const firebaseConfig = {
   apiKey: "PASTE_YOUR_API_KEY",
   authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
@@ -905,7 +945,7 @@ const firebaseConfig = {
 let db = null;
 const hasFirebaseConfig = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PASTE_");
 
-const KEY = "whatsapp_video_clone_v4";
+const KEY = "whatsapp_rebuilt_v5";
 const LANGS = {
   en: { label: "English", live: "Live on website", search: "Ask Nova AI or Search", msg: "Message" },
   es: { label: "Español", live: "En vivo", search: "Pregunta a Nova AI o busca", msg: "Mensaje" },
@@ -939,7 +979,7 @@ let state = JSON.parse(localStorage.getItem(KEY)) || {
       locked: false,
       unread: 1,
       messages: [
-        { from: "them", type: "text", content: "Hi! I'm Nova AI. Add your Firebase config to sync 10-digit chats & live users across the world!", time: now() }
+        { from: "them", type: "text", content: "Hi! I'm Nova AI. Tap 📎 to send photos/videos, 📷 to snap a live photo, or type a message below!", time: now() }
       ]
     }
   ]
@@ -955,14 +995,16 @@ let roomListenerRef = null;
 const onlineNumbers = new Set();
 
 function now() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
-function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { alert("Storage full — remove old large videos or connect Firebase."); }
+}
 function activeChat() { return state.chats.find(c => c.id === state.activeChatId) || state.chats[0]; }
-function roomIdFor(numA, numB) { return [numA, numB].sort().join("_"); }
+function roomIdFor(a, b) { return [a, b].sort().join("_"); }
 
-/* Initialize Firebase Backend */
 function initBackend() {
   if (!hasFirebaseConfig || typeof firebase === "undefined") {
-    document.getElementById("backendBadge").textContent = "(local mode)";
+    document.getElementById("backendBadge").textContent = "(local)";
     return;
   }
   try {
@@ -970,44 +1012,33 @@ function initBackend() {
     db = firebase.database();
     document.getElementById("backendBadge").textContent = "(cloud live)";
 
-    // Track live online presence
     const presenceRef = db.ref("presence/" + state.myNumber);
-    const connectedRef = db.ref(".info/connected");
-    connectedRef.on("value", snap => {
+    db.ref(".info/connected").on("value", snap => {
       if (snap.val() === true) {
         presenceRef.onDisconnect().remove();
         presenceRef.set({ name: state.myName, number: state.myNumber, lastSeen: Date.now() });
       }
     });
 
-    // Listen for live user count & online statuses
     db.ref("presence").on("value", snap => {
       const val = snap.val() || {};
       onlineNumbers.clear();
       Object.keys(val).forEach(k => onlineNumbers.add(k));
       document.getElementById("liveCount").textContent = onlineNumbers.size || 1;
-      state.chats.forEach(c => {
-        if (c.id !== "nova-ai") c.online = onlineNumbers.has(c.number);
-      });
+      state.chats.forEach(c => { if (c.id !== "nova-ai") c.online = onlineNumbers.has(c.number); });
       renderChats();
-      if (document.getElementById("screenConversation").classList.contains("active")) {
-        renderConversationStatus();
-      }
+      if (document.getElementById("screenConversation").classList.contains("active")) renderConversationStatus();
     });
 
     syncProfileToCloud();
-  } catch (e) {
-    document.getElementById("backendBadge").textContent = "(local error)";
+  } catch {
+    document.getElementById("backendBadge").textContent = "(local)";
   }
 }
 
 function syncProfileToCloud() {
   if (!db) return;
-  db.ref("users/" + state.myNumber).update({
-    name: state.myName,
-    number: state.myNumber,
-    updatedAt: Date.now()
-  });
+  db.ref("users/" + state.myNumber).update({ name: state.myName, number: state.myNumber, updatedAt: Date.now() });
 }
 
 function subscribeToRoom(otherNumber) {
@@ -1019,17 +1050,15 @@ function subscribeToRoom(otherNumber) {
     const data = snap.val() || {};
     const c = state.chats.find(x => x.number === otherNumber);
     if (!c) return;
-    c.messages = Object.keys(data)
-      .sort()
-      .map(k => {
-        const m = data[k];
-        return {
-          from: m.sender === state.myNumber ? "me" : "them",
-          type: m.type || "text",
-          content: m.content,
-          time: m.time || now()
-        };
-      });
+    c.messages = Object.keys(data).sort().map(k => {
+      const m = data[k];
+      return {
+        from: m.sender === state.myNumber ? "me" : "them",
+        type: m.type || "text",
+        content: m.content,
+        time: m.time || now()
+      };
+    });
     save();
     renderChats();
     if (activeChat().number === otherNumber) renderConversation();
@@ -1055,7 +1084,7 @@ function applySettings() {
   document.getElementById("bubbleColorInput").value = state.bubbleColor || "#005C4B";
 
   const themeIcon = state.lightTheme ? "☀️" : "🌙";
-  document.querySelectorAll("#themeToggleBtn, .top-actions .icon-btn[onclick='toggleTheme()']").forEach(b => b.textContent = themeIcon);
+  document.querySelectorAll(".top-actions .icon-btn[onclick='toggleTheme()']").forEach(b => b.textContent = themeIcon);
   document.getElementById("themeSubLabel").textContent = (state.lightTheme ? "Light" : "Dark") + " theme, bubble color & wallpaper image";
 
   const l = LANGS[state.lang] || LANGS.en;
@@ -1081,8 +1110,7 @@ function applySettings() {
 function toggleTheme() {
   state.lightTheme = !state.lightTheme;
   state.bubbleColor = state.lightTheme ? "#D9FDD3" : "#005C4B";
-  save();
-  applySettings();
+  save(); applySettings();
 }
 
 function showScreen(id) {
@@ -1196,11 +1224,11 @@ function renderConversation() {
 
 function novaReply(text) {
   const q = text.toLowerCase();
-  if (q.includes("camera") || q.includes("snap") || q.includes("photo")) return "Tap the 📷 camera icon to take a live photo and send it to your friend.";
-  if (q.includes("theme") || q.includes("dark") || q.includes("light")) return "Tap 🌙/☀️ in the top bar or go to Settings → Appearance to switch between Dark and Light theme.";
-  if (q.includes("call") || q.includes("permission")) return "Tap 📹 or 📞 inside a chat. If permissions are blocked, a guide helps you enable Camera/Mic in your phone settings.";
-  if (q.includes("backend") || q.includes("firebase") || q.includes("live")) return "Paste your Firebase Realtime Database config into the script to enable global 10-digit messaging and real live user counts.";
-  return "I'm Nova AI! Ask me about 10-digit chat, snapping photos, Dark/Light theme, calls, locks, languages, or the Firebase backend.";
+  if (q.includes("camera") || q.includes("snap") || q.includes("photo")) return "Tap the 📷 button to take a live photo and send it straight to your friend.";
+  if (q.includes("video") || q.includes("media") || q.includes("send")) return "Inside any chat, tap 📎 to pick a photo or video from your phone, then it sends immediately.";
+  if (q.includes("theme") || q.includes("dark") || q.includes("light")) return "Tap 🌙/☀️ at the top or go to Settings → Appearance to switch Dark/Light theme.";
+  if (q.includes("call") || q.includes("permission")) return "Tap 📹 or 📞 inside a chat. If blocked, a guide helps you turn on Camera/Mic in Phone Settings.";
+  return "I'm Nova AI! Ask me about 10-digit chat, sending photos/videos, camera snap, Dark/Light theme, calls, locks, or languages.";
 }
 
 function askNovaFromSearch() {
@@ -1263,27 +1291,23 @@ async function openCameraSnapModal() {
   document.getElementById("cameraSnapModal").style.display = "flex";
   await startSnapCamera();
 }
-
 async function startSnapCamera() {
   stopSnapCamera();
   try {
     snapStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: snapFacingMode }, audio: false });
     document.getElementById("snapVideo").srcObject = snapStream;
-  } catch (err) {
+  } catch {
     closeCameraSnapModal();
     openPermissionModal("Camera access is needed to snap a photo.", "video");
   }
 }
-
 function stopSnapCamera() {
   if (snapStream) { snapStream.getTracks().forEach(t => t.stop()); snapStream = null; }
 }
-
 function flipSnapCamera() {
   snapFacingMode = snapFacingMode === "environment" ? "user" : "environment";
   startSnapCamera();
 }
-
 function captureSnapPhoto() {
   const video = document.getElementById("snapVideo");
   if (!video.videoWidth) return;
@@ -1302,7 +1326,6 @@ function captureSnapPhoto() {
   document.getElementById("sendSnapBtn").style.display = "inline-block";
   stopSnapCamera();
 }
-
 function retakeSnapPhoto() {
   snappedPhotoDataUrl = "";
   document.getElementById("snapPreview").style.display = "none";
@@ -1311,7 +1334,6 @@ function retakeSnapPhoto() {
   document.getElementById("retakeSnapBtn").style.display = "none";
   document.getElementById("sendSnapBtn").style.display = "none";
 }
-
 function sendSnappedPhoto() {
   if (!snappedPhotoDataUrl) return;
   const c = activeChat();
@@ -1324,32 +1346,22 @@ function sendSnappedPhoto() {
   closeCameraSnapModal();
   openChat(c.id);
 }
+function closeCameraSnapModal() { stopSnapCamera(); closeModal("cameraSnapModal"); }
 
-function closeCameraSnapModal() {
-  stopSnapCamera();
-  closeModal("cameraSnapModal");
-}
-
-/* Calls + Phone Settings Permission Flow */
+/* Calls + Permission Guide */
 function openPermissionModal(reason, mode) {
   pendingCallMode = mode;
   document.getElementById("permReason").textContent = reason;
   document.getElementById("permissionModal").style.display = "flex";
 }
-
 function tryOpenPhoneSettings() {
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  if (isAndroid) {
+  if (/Android/i.test(navigator.userAgent)) {
     window.location.href = "intent:#Intent;action=android.settings.APPLICATION_DETAILS_SETTINGS;end";
   } else {
-    alert("For security, browsers cannot open iOS/System Settings directly. Open your phone's Settings app → Browser → enable Camera & Microphone.");
+    alert("Open your phone Settings → Browser → enable Camera & Microphone.");
   }
 }
-
-function retryCallAfterPermission() {
-  closeModal("permissionModal");
-  startCall(pendingCallMode);
-}
+function retryCallAfterPermission() { closeModal("permissionModal"); startCall(pendingCallMode); }
 
 async function startCall(mode) {
   pendingCallMode = mode;
@@ -1363,20 +1375,20 @@ async function startCall(mode) {
     document.getElementById("callSub").textContent = c.number;
     document.getElementById("callVideo").srcObject = callStream;
     document.getElementById("callModal").style.display = "flex";
-  } catch (err) {
-    const msg = mode === "video"
-      ? "Camera and/or microphone permission was denied or blocked by your browser."
-      : "Microphone permission was denied or blocked by your browser.";
-    openPermissionModal(msg, mode);
+  } catch {
+    openPermissionModal(
+      mode === "video"
+        ? "Camera and/or microphone permission was denied or blocked."
+        : "Microphone permission was denied or blocked.",
+      mode
+    );
   }
 }
-
 function endCall() {
   if (callStream) { callStream.getTracks().forEach(t => t.stop()); callStream = null; }
   document.getElementById("callVideo").srcObject = null;
   closeModal("callModal");
 }
-
 function renderCalls() {
   const el = document.getElementById("callHistoryList");
   el.innerHTML = state.calls.length
@@ -1389,16 +1401,7 @@ function addChatByNumber() {
   if (num.length !== 10) return alert("Enter a valid 10-digit number.");
   let c = state.chats.find(x => x.number === num);
   if (!c) {
-    c = {
-      id: "c-" + num,
-      name: "User " + num.slice(-4),
-      number: num,
-      online: onlineNumbers.has(num),
-      blocked: false,
-      locked: false,
-      unread: 0,
-      messages: []
-    };
+    c = { id: "c-" + num, name: "User " + num.slice(-4), number: num, online: onlineNumbers.has(num), blocked: false, locked: false, unread: 0, messages: [] };
     state.chats.unshift(c);
   }
   document.getElementById("newNumberInput").value = "";
@@ -1464,9 +1467,9 @@ initBackend();
 setTimeout(() => {
   const sp = document.getElementById("splash");
   sp.style.opacity = "0";
-  setTimeout(() => sp.style.display = "none", 400);
+  setTimeout(() => sp.style.display = "none", 350);
   if (state.password) document.getElementById("lockScreen").style.display = "flex";
-}, 900);
+}, 700);
 </script>
 </body>
 </html>
